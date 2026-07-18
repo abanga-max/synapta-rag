@@ -1,0 +1,14 @@
+{
+    "peoplesoft_application_fundamentals": {
+        "input_file_id": "file-LRt5eWK7itmQjYnxKtWDq2",
+        "batch_id": "batch_6a59279f411881908a80f8086b19d0a5",
+        "status": "completed",
+        "output_file_id": "file-2gY9Z43iYQi6cNdDJZr5om"
+    },
+    "peoplesoft_test": {
+        "input_file_id": "file-3LSBEwx68bZVoYeATCfnhh",
+        "batch_id": "batch_6a5928d0bdb88190a4d16c61c5864ea0",
+        "status": "completed",
+        "output_file_id": "file-NJtXYup4EsGLn5iGWpn3GK"
+    }
+}

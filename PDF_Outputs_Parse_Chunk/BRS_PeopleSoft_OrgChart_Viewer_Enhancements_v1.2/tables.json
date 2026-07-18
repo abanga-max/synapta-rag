@@ -1,0 +1,525 @@
+[
+    {
+        "table_id": "TABLE_97B2658C",
+        "doc_id": "brs_peoplesoft_orgchart_viewer_enhancements_v1.2",
+        "page": 1,
+        "bbox": [
+            70.86614227294922,
+            214.40948486328125,
+            524.409423828125,
+            448.40948486328125
+        ],
+        "y": 214.40948486328125,
+        "headers": [
+            "Attribute",
+            "Value"
+        ],
+        "rows": [
+            [
+                "Document ID",
+                "BRS-HCM-2026-014"
+            ],
+            [
+                "Version",
+                "1.2 (Approved)"
+            ],
+            [
+                "Project Name",
+                "Project ORION — Org Chart Modernization"
+            ],
+            [
+                "Application",
+                "PeopleSoft HCM 9.2, PeopleTools 8.61, PUM Image 50"
+            ],
+            [
+                "Module",
+                "Company Directory / Org Chart Viewer (HRCD)"
+            ],
+            [
+                "Prepared By",
+                "Anita Deshpande, Senior Business Analyst (HRIS)"
+            ],
+            [
+                "Reviewed By",
+                "Rajiv Menon, HCM Functional Lead"
+            ],
+            [
+                "Approved By",
+                "Sarah Whitfield, Director — HR Technology"
+            ],
+            [
+                "Approval Date",
+                "22-May-2026"
+            ],
+            [
+                "Target Go-Live",
+                "14-Sep-2026 (Release R26.3)"
+            ],
+            [
+                "Sponsor",
+                "Global HR Operations"
+            ]
+        ]
+    },
+    {
+        "table_id": "TABLE_28F0BAEA",
+        "doc_id": "brs_peoplesoft_orgchart_viewer_enhancements_v1.2",
+        "page": 2,
+        "bbox": [
+            70.86614227294922,
+            90.69287109375,
+            524.409423828125,
+            253.69287109375
+        ],
+        "y": 90.69287109375,
+        "headers": [
+            "Version",
+            "Date",
+            "Author",
+            "Description of Change"
+        ],
+        "rows": [
+            [
+                "0.1",
+                "03-Mar-2026",
+                "Anita Deshpande",
+                "Initial draft based on discovery workshops W1–W3."
+            ],
+            [
+                "0.5",
+                "28-Mar-2026",
+                "Anita Deshpande",
+                "Added matrix reporting requirements (FR-07 to FR-09) after\nfeedback from EMEA HR."
+            ],
+            [
+                "1.0",
+                "18-Apr-2026",
+                "Rajiv Menon",
+                "Baselined after functional review; removed out-of-scope\nsuccession planning items."
+            ],
+            [
+                "1.1",
+                "06-May-2026",
+                "Anita Deshpande",
+                "Added NFR section, security matrix, and profile photo\ngovernance rules (FR-12)."
+            ],
+            [
+                "1.2",
+                "22-May-2026",
+                "Sarah Whitfield",
+                "Final approval. Export-to-PDF requirement (FR-10)\ndescoped to Phase 2."
+            ]
+        ]
+    },
+    {
+        "table_id": "TABLE_FFF8DCC6",
+        "doc_id": "brs_peoplesoft_orgchart_viewer_enhancements_v1.2",
+        "page": 3,
+        "bbox": [
+            70.86614227294922,
+            90.69287109375,
+            524.409423828125,
+            250.19287109375
+        ],
+        "y": 90.69287109375,
+        "headers": [
+            "Role",
+            "Name / Group",
+            "Responsibility"
+        ],
+        "rows": [
+            [
+                "Executive Sponsor",
+                "Sarah Whitfield, Director HR\nTechnology",
+                "Funding, final approval, escalation point."
+            ],
+            [
+                "Business Owner",
+                "Global HR Operations (David Okafor)",
+                "Requirement sign-off, UAT ownership."
+            ],
+            [
+                "Functional Lead",
+                "Rajiv Menon",
+                "Fit-gap analysis, configuration decisions."
+            ],
+            [
+                "Technical Lead",
+                "Priya Nair, PeopleSoft Developer",
+                "App Engine, PeopleCode, Fluid customizations."
+            ],
+            [
+                "Security Admin",
+                "Tom Beckett",
+                "Permission lists, row-level security."
+            ],
+            [
+                "End Users",
+                "All employees, managers, HR\nbusiness partners",
+                "Consumers of the directory and org chart."
+            ]
+        ]
+    },
+    {
+        "table_id": "TABLE_59934EA2",
+        "doc_id": "brs_peoplesoft_orgchart_viewer_enhancements_v1.2",
+        "page": 3,
+        "bbox": [
+            70.86614227294922,
+            325.19293212890625,
+            524.409423828125,
+            776.6929321289062
+        ],
+        "y": 325.19293212890625,
+        "headers": [
+            "ID",
+            "Priority",
+            "Requirement",
+            "Acceptance Criteria"
+        ],
+        "rows": [
+            [
+                "FR-01",
+                "Must",
+                "The Org Chart Viewer shall refresh the\nCOMPANY_DIRECTORY tree nightly at 01:30\nlocal data-center time via HRCD_TREE_BLD,\nreplacing the current weekly schedule.",
+                "Tree audit table shows a successful\nbuild timestamp for every calendar day;\njob completes in under 45 minutes for\n18,400 employees."
+            ],
+            [
+                "FR-02",
+                "Must",
+                "An intra-day delta refresh shall run every 4 hours\nto pick up same-day hires, terminations, and\ntransfers processed through Smart HR\ntemplates.",
+                "A transfer keyed at 09:00 is visible in the\norg chart by 13:00 without a full tree\nrebuild."
+            ],
+            [
+                "FR-03",
+                "Must",
+                "The person card shall display: name, job title,\ndepartment, cost center\n(DEPT_TBL.BUDGET_YR mapping), work\nlocation, work phone, email, employee type\n(E/C), and time zone.",
+                "All 9 fields render on desktop and\nmobile; fields with no data are\nsuppressed rather than shown blank."
+            ],
+            [
+                "FR-04",
+                "Must",
+                "Solid-line (direct) reporting relationships shall\ncontinue to be derived from Position Hierarchy\n(REPORTS_TO on POSITION_DATA).",
+                "Regression: existing hierarchy identical\nto pre-change baseline for a sample of\n500 positions."
+            ],
+            [
+                "FR-05",
+                "Should",
+                "Employees with vacant manager positions shall\nroll up to the next filled position in the hierarchy,\nwith a visual 'Vacant Position' node displayed in\ngrey.",
+                "Vacant position PO-104477 (test case\nTC-031) renders as a grey node labelled\n'Vacant — Position 104477'."
+            ],
+            [
+                "FR-06",
+                "Must",
+                "Search shall support: partial name (fuzzy, min 3\ncharacters), employee ID, position number, and\ndepartment name. Results return within 2\nseconds.",
+                "Searching 'Jhon Smi' returns 'John\nSmith' in top 3 results; search by\nposition number 100234 returns the\nincumbent."
+            ],
+            [
+                "FR-07",
+                "Must",
+                "Dotted-line (matrix) relationships stored in\nMGS_MATRIX_RPT shall render in the Org\nChart Viewer as a dashed connector with tooltip\n'Matrix Manager'.",
+                "Employee E10422 with matrix manager\nE08871 displays a dashed line between\nboth nodes; hover shows relationship\ntype MTX."
+            ],
+            [
+                "FR-08",
+                "Must",
+                "A person may have a maximum of 3 active\nmatrix managers. The chart shall render all\nactive matrix relationships effective as of the\ncurrent date.",
+                "Future-dated (EFFDT > today) and\ninactive (EFF_STATUS = 'I') matrix rows\nare not displayed."
+            ]
+        ]
+    },
+    {
+        "table_id": "TABLE_11CDACA2",
+        "doc_id": "brs_peoplesoft_orgchart_viewer_enhancements_v1.2",
+        "page": 4,
+        "bbox": [
+            70.86614227294922,
+            62.69287109375,
+            524.409423828125,
+            394.69287109375
+        ],
+        "y": 62.69287109375,
+        "headers": [
+            "ID",
+            "Priority",
+            "Requirement",
+            "Acceptance Criteria"
+        ],
+        "rows": [
+            [
+                "FR-09",
+                "Should",
+                "The person card shall include a 'Reporting' tab\nlisting the solid-line manager first, followed by\nmatrix managers sorted by START_DT\ndescending.",
+                "Order verified in TC-044; solid-line\nmanager always appears first with\nbadge 'Primary'."
+            ],
+            [
+                "FR-10",
+                "Won't\n(Phase 2)",
+                "Export the visible org chart branch to PDF or\nPowerPoint.",
+                "Descoped per CCB decision\n22-May-2026; tracked under\nCR-2026-091."
+            ],
+            [
+                "FR-11",
+                "Must",
+                "Contingent workers (PER_ORG = 'CWR') shall\nbe visible in the org chart only to users holding\nrole MGS_HR_ADMIN or the worker's own\nsupervisory chain.",
+                "A peer employee outside the chain\nsearching a CWR name receives no\nresult; an HR Admin sees the CWR\nnode with an orange 'Contingent' badge."
+            ],
+            [
+                "FR-12",
+                "Must",
+                "If no photo exists in EMPL_PHOTO, the system\nshall render an initials avatar (first + last initial)\non a deterministic color background derived from\nEMPLID hash. Photos exceeding 5 MB or\nnon-JPEG/PNG formats are rejected at upload\nwith message 18052,401.",
+                "Upload of a 6 MB TIFF fails with the\ncorrect message catalog entry; initials\navatar renders for employees without\nphotos."
+            ],
+            [
+                "FR-13",
+                "Should",
+                "Clicking a department name on the person card\nshall open a filtered directory view of that\ndepartment's active headcount.",
+                "Department 42000 (Global Finance)\nview shows only active employees,\nsorted by last name."
+            ],
+            [
+                "FR-14",
+                "Could",
+                "The viewer shall display a 'New Hire' badge for\nemployees whose HIRE_DT is within the last 30\ncalendar days.",
+                "Badge disappears on day 31; verified\nwith system date manipulation in TST\nenvironment."
+            ]
+        ]
+    },
+    {
+        "table_id": "TABLE_3575235F",
+        "doc_id": "brs_peoplesoft_orgchart_viewer_enhancements_v1.2",
+        "page": 5,
+        "bbox": [
+            70.86614227294922,
+            90.69287109375,
+            524.409423828125,
+            358.19287109375
+        ],
+        "y": 90.69287109375,
+        "headers": [
+            "ID",
+            "Category",
+            "Requirement"
+        ],
+        "rows": [
+            [
+                "NFR-01",
+                "Performance",
+                "Org chart initial render \n≤\n 3 seconds at the 95th percentile for a node with up to 50\ndirect reports, measured from the PIA web server."
+            ],
+            [
+                "NFR-02",
+                "Performance",
+                "Directory search response \n≤\n 2 seconds for the 18,400-employee population using\nPeopleSoft Search Framework (Elasticsearch 7.x / OpenSearch)."
+            ],
+            [
+                "NFR-03",
+                "Availability",
+                "Directory available 24x5 with planned maintenance window Sundays 00:00–04:00\nUS Eastern; nightly tree build must not lock user access."
+            ],
+            [
+                "NFR-04",
+                "Scalability",
+                "Solution must support growth to 25,000 employees and 4,000 positions without\nredesign."
+            ],
+            [
+                "NFR-05",
+                "Security",
+                "Row-level security must respect the delivered department security tree\nDEPT_SECURITY; no customization may bypass PS_SJT_PERSON."
+            ],
+            [
+                "NFR-06",
+                "Accessibility",
+                "Fluid pages must meet WCAG 2.1 AA; dashed matrix connectors must also be\ndistinguishable by a tooltip label, not color alone."
+            ],
+            [
+                "NFR-07",
+                "Auditability",
+                "All changes to MGS_MATRIX_RPT must capture OPRID, timestamp, and action\n(A/U/D) in audit record MGS_MATRIX_AUD."
+            ],
+            [
+                "NFR-08",
+                "Compatibility",
+                "Supported browsers: Chrome 120+, Edge 120+, Safari 17+. Mobile via Fluid SFF\nform factor; no native app changes."
+            ]
+        ]
+    },
+    {
+        "table_id": "TABLE_BFD5264C",
+        "doc_id": "brs_peoplesoft_orgchart_viewer_enhancements_v1.2",
+        "page": 5,
+        "bbox": [
+            70.86614227294922,
+            536.69287109375,
+            524.409423828125,
+            668.69287109375
+        ],
+        "y": 536.69287109375,
+        "headers": [
+            "Role",
+            "View Org Chart",
+            "View CWR Nodes",
+            "Maintain Matrix Rows",
+            "Upload\nOwn\nPhoto"
+        ],
+        "rows": [
+            [
+                "MGS_EMPLOYEE (all staff)",
+                "Yes",
+                "Own chain only",
+                "No",
+                "Yes"
+            ],
+            [
+                "MGS_MANAGER",
+                "Yes",
+                "Own chain only",
+                "Request via HR",
+                "Yes"
+            ],
+            [
+                "MGS_HR_ADMIN",
+                "Yes",
+                "Yes — all",
+                "Yes (component\nMGS_MATRIX_MAINT)",
+                "Yes"
+            ],
+            [
+                "MGS_HELPDESK",
+                "Yes (read-only)",
+                "No",
+                "No",
+                "No"
+            ]
+        ]
+    },
+    {
+        "table_id": "TABLE_1300A9D8",
+        "doc_id": "brs_peoplesoft_orgchart_viewer_enhancements_v1.2",
+        "page": 6,
+        "bbox": [
+            63.7795295715332,
+            118.19287109375,
+            531.4960327148438,
+            242.19287109375
+        ],
+        "y": 118.19287109375,
+        "headers": [
+            "ID",
+            "Item",
+            "Owner",
+            "Target Date",
+            "Status"
+        ],
+        "rows": [
+            [
+                "OI-03",
+                "Confirm whether pronouns field sources from\nPERSON.PRONOUN_CD or a custom field.",
+                "Rajiv Menon",
+                "15-Jun-2026",
+                "Open"
+            ],
+            [
+                "OI-07",
+                "Legal review of photo retention policy for terminated\nemployees (proposal: purge 90 days post-termination).",
+                "Legal / Tom\nBeckett",
+                "30-Jun-2026",
+                "Open"
+            ],
+            [
+                "RSK-02",
+                "Nightly tree build overlapping with EMEA payroll batch\nwindow; mitigation: move build to 01:30 and monitor for 2\ncycles.",
+                "Priya Nair",
+                "R26.3 go-live",
+                "Mitigating"
+            ]
+        ]
+    },
+    {
+        "table_id": "TABLE_B95B4E90",
+        "doc_id": "brs_peoplesoft_orgchart_viewer_enhancements_v1.2",
+        "page": 6,
+        "bbox": [
+            70.86614227294922,
+            284.19287109375,
+            524.409423828125,
+            471.19287109375
+        ],
+        "y": 284.19287109375,
+        "headers": [
+            "Term",
+            "Definition"
+        ],
+        "rows": [
+            [
+                "HRCD",
+                "PeopleSoft Company Directory product code, the delivered directory/org chart feature set."
+            ],
+            [
+                "HRCD_TREE_BLD",
+                "Delivered App Engine that builds the Company Directory tree from the org hierarchy."
+            ],
+            [
+                "Matrix Manager",
+                "A secondary, dotted-line manager who does not own the employee's position but directs\npart of their work."
+            ],
+            [
+                "POS_MGMT",
+                "Position Management — hierarchy is driven by positions, not job data supervisor IDs."
+            ],
+            [
+                "PUM",
+                "PeopleSoft Update Manager — Oracle's image-based update delivery mechanism."
+            ],
+            [
+                "SFF",
+                "Small Form Factor — PeopleSoft Fluid designation for phone-sized rendering."
+            ],
+            [
+                "CWR",
+                "Contingent Worker (PER_ORG value 'CWR')."
+            ],
+            [
+                "CCB",
+                "Change Control Board."
+            ]
+        ]
+    },
+    {
+        "table_id": "TABLE_C19E8544",
+        "doc_id": "brs_peoplesoft_orgchart_viewer_enhancements_v1.2",
+        "page": 6,
+        "bbox": [
+            63.7795295715332,
+            527.3661499023438,
+            531.4960327148438,
+            605.3661499023438
+        ],
+        "y": 527.3661499023438,
+        "headers": [
+            "Name",
+            "Role",
+            "Signature",
+            "Date"
+        ],
+        "rows": [
+            [
+                "Sarah Whitfield",
+                "Director, HR Technology (Sponsor)",
+                "Signed electronically",
+                "22-May-2026"
+            ],
+            [
+                "David Okafor",
+                "Business Owner, Global HR Operations",
+                "Signed electronically",
+                "21-May-2026"
+            ],
+            [
+                "Rajiv Menon",
+                "HCM Functional Lead",
+                "Signed electronically",
+                "20-May-2026"
+            ]
+        ]
+    }
+]

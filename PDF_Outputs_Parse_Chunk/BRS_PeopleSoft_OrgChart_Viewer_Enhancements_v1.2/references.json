@@ -1,0 +1,34 @@
+[
+    {
+        "reference_id": "REF_7F30E7D0",
+        "doc_id": "brs_peoplesoft_orgchart_viewer_enhancements_v1.2",
+        "chunk_id": "CHUNK_BCAB9F08",
+        "page": 2,
+        "title": "DIRECTORY built from the Direct Reports API",
+        "type": "api_reference"
+    },
+    {
+        "reference_id": "REF_EB4D8868",
+        "doc_id": "brs_peoplesoft_orgchart_viewer_enhancements_v1.2",
+        "chunk_id": "CHUNK_BCAB9F08",
+        "page": 2,
+        "title": "COMPANY_DIRECTORY",
+        "type": "tree_structure"
+    },
+    {
+        "reference_id": "REF_7575E185",
+        "doc_id": "brs_peoplesoft_orgchart_viewer_enhancements_v1.2",
+        "chunk_id": "CHUNK_15A23BF6",
+        "page": 4,
+        "title": "COMPANY_DIRECTORY",
+        "type": "tree_structure"
+    },
+    {
+        "reference_id": "REF_DD2578BC",
+        "doc_id": "brs_peoplesoft_orgchart_viewer_enhancements_v1.2",
+        "chunk_id": "CHUNK_5D6CA928",
+        "page": 6,
+        "title": "HC_HR_COMPANY_DIRECTORY",
+        "type": "search_definition"
+    }
+]
